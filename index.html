@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Cyclops — WoZ &amp; Controlled Evaluation Platform</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ==================== PERSISTENT TOP BAR ==================== -->
+  <header class="topbar no-print">
+    <div class="topbar-brand">
+      <div class="brand-mark" aria-hidden="true">◎</div>
+      <div>
+        <div class="brand-title">Project Cyclops <span class="badge badge-info">WoZ Lab</span></div>
+        <div class="brand-sub">University of Fribourg · UCD HS26 · VCNL</div>
+      </div>
+    </div>
+
+    <div class="topbar-session">
+      <label class="sr-only" for="sessionSelect">Active Participant Session</label>
+      <select id="sessionSelect" class="select-compact" title="Switch participant session"></select>
+      <button id="btnNewSession" class="btn btn-sm btn-secondary" title="Create new participant session">+ New</button>
+      <button id="btnDeleteSession" class="btn btn-sm btn-ghost" title="Delete current session">✕</button>
+    </div>
+
+    <div class="topbar-controls">
+      <button id="btnThemeToggle" class="status-pill theme-pill" title="Toggle Clear (Light) / Dark mode">☾ Dark</button>
+      <button id="btnFontScale" class="status-pill font-pill" title="Cycle text size (Normal / Large / XL)">A Text</button>
+
+      <button id="btnWearTimerToggle" class="status-pill wear-pill" title="Toggle continuous glasses wear timer (Mission 1 >= 10 min target)">
+        <span class="dot"></span>
+        <span>Wear: <strong id="wearTimerText">00:00</strong></span>
+        <span id="wearTargetBadge" class="mini-tag">Target 10m</span>
+      </button>
+
+      <button id="btnBleConnect" class="status-pill ble-pill" title="Connect / Disconnect Beetle ESP32-C3 via Web Bluetooth">
+        <span class="dot"></span>
+        <span id="bleStatusText">BLE: Demo Mode</span>
+      </button>
+
+      <button id="btnOpenSettings" class="status-pill tts-pill" title="Select Google UK / Browser Voice &amp; Speech Settings">
+        <span class="dot"></span>
+        <span id="ttsStatusText">Voice: Loading...</span>
+      </button>
+
+      <button id="btnEmergencyStop" class="btn btn-danger btn-stop" title="Emergency Stop all audio & haptics (Esc)">
+        ■ STOP ALL <kbd>Esc</kbd>
+      </button>
+    </div>
+  </header>
+
+  <div id="bannerAlert" class="banner-alert hidden no-print" role="status"></div>
+
+  <!-- ==================== 5-TAB NAVIGATION ==================== -->
+  <nav class="tabbar no-print" role="tablist" aria-label="Evaluation Workflow">
+    <button class="tab-btn active" data-tab="setup" role="tab" aria-selected="true">1. Setup &amp; Pre-Test</button>
+    <button class="tab-btn" data-tab="live" role="tab" aria-selected="false">2. Live WoZ Console</button>
+    <button class="tab-btn" data-tab="instruments" role="tab" aria-selected="false">3. NASA-TLX &amp; SUS</button>
+    <button class="tab-btn" data-tab="debrief" role="tab" aria-selected="false">4. 4-Mission Debrief</button>
+    <button class="tab-btn" data-tab="report" role="tab" aria-selected="false">5. Study Report &amp; Export</button>
+  </nav>
+
+  <main class="main-container">
+    <!-- ==================== TAB 1: SETUP & PRE-TEST ==================== -->
+    <section id="tab-setup" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Participant &amp; Experimental Protocol</h2>
+            <span class="badge badge-neutral">PDF §5 Metadata</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="inpParticipantId">Participant ID</label>
+              <input id="inpParticipantId" type="text" placeholder="P-01" />
+            </div>
+            <div class="field">
+              <label for="inpDate">Date</label>
+              <input id="inpDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="selVisionProfile">Vision Profile</label>
+              <select id="selVisionProfile">
+                <option value="Legally Blind">Legally Blind (&lt;20/200 or &lt;20° FoV)</option>
+                <option value="Totally Blind">Totally Blind (No light perception)</option>
+                <option value="Low Vision">Low Vision (Partial sight)</option>
+                <option value="Blindfolded Sighted">Blindfolded Sighted (Pilot / Control)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selCondition">Experimental Condition</label>
+              <select id="selCondition">
+                <option value="AI Active">AI Active (Cyclops Glasses)</option>
+                <option value="Baseline">Baseline (Unassisted / Cane Only)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selVerbosityCondition">Default Verbosity (Mission 3)</label>
+              <select id="selVerbosityCondition">
+                <option value="terse">Terse (Ultra-Short)</option>
+                <option value="balanced">Balanced (Clock + Anchor)</option>
+                <option value="verbose">Verbose (Rich Detail)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selActuationMode">Actuation Condition (Mission 2)</label>
+              <select id="selActuationMode">
+                <option value="Choice (Tap or Voice)">Choice (Temple Tap or Voice)</option>
+                <option value="Temple Tap Only">Temple Tap Only</option>
+                <option value="Voice Wake-Word Only">Voice Wake-Word Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selLanguage">TTS &amp; Cue Language</label>
+              <select id="selLanguage">
+                <option value="en">English (EN)</option>
+                <option value="fr">Français (FR - Fribourg)</option>
+                <option value="de">Deutsch (DE - Freiburg)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inpResearchers">Assistants (Wizard 1 / Wizard 2)</label>
+              <input id="inpResearchers" type="text" placeholder="e.g., Leonid (Obs) / Andres (WoZ)" />
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button id="btnStartTrialFromSetup" class="btn btn-primary btn-lg">
+              Glasses On → Start Wear Timer &amp; Open Live Console
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Pre-Test Interview &amp; Baseline Fit</h2>
+            <span class="badge badge-info">Mission 1 Baseline</span>
+          </div>
+          <div class="form-stack">
+            <div class="field">
+              <label for="selMobilityAid">Primary Mobility Aid</label>
+              <select id="selMobilityAid">
+                <option value="White Cane">White Cane</option>
+                <option value="Guide Dog">Guide Dog</option>
+                <option value="None / Sighted Guide">None / Sighted Guide</option>
+                <option value="Blindfolded Simulation">Blindfolded Simulation</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="txtKitchenStrategies">How do you currently distinguish similar jars/items in the kitchen?</label>
+              <textarea id="txtKitchenStrategies" rows="3" placeholder="Rubber bands, tactile stickers, placement memory, phone apps (Seeing AI / Be My Eyes)..."></textarea>
+            </div>
+            <div class="field">
+              <label for="txtPriorTech">Prior experience with smart glasses, audio guidance, or haptics?</label>
+              <textarea id="txtPriorTech" rows="2" placeholder="Bone conduction headphones, Meta Ray-Ban, Envision, haptic wearables..."></textarea>
+            </div>
+            <div class="field">
+              <label>Initial Frame &amp; Mock EOG Fit Rating (before 10-min wear)</label>
+              <div id="preFitRating" class="rating-pills" data-scale="5"></div>
+            </div>
+            <div class="field">
+              <label for="txtPreNotes">Pre-Test Observations / Adjustments Needed</label>
+              <textarea id="txtPreNotes" rows="2" placeholder="Nose-pad positioning, temple tightness, glasses over prescription frames..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header">
+          <h2>PB&amp;J Controlled Task Reference (3 Phases · Controlled Evaluation Plan)</h2>
+          <span class="badge badge-neutral">4 Missions</span>
+        </div>
+        <div class="phase-ref-grid">
+          <div class="phase-ref-box">
+            <strong>Phase 1: Entry &amp; Navigation (T1 · Target &le; 30s)</strong>
+            <p>Enter door, scan room, locate chair/table (with pulled-out chair hazard on left), sit without collisions.</p>
+          </div>
+          <div class="phase-ref-box">
+            <strong>Phase 2: Ingredient Identification (T2 · Zero Distractors)</strong>
+            <p>Locate &amp; pick up Bread (12h), Peanut Butter (2h), and Jelly (10h) while ignoring Chocolate Spread / Almond Butter / Mayo.</p>
+          </div>
+          <div class="phase-ref-box">
+            <strong>Phase 3: Object Manipulation &amp; Prep (T3 · Target &le; 180s)</strong>
+            <p>Locate knife (6h edge of plate), open jars, spread PB on slice 1, Jelly on slice 2, assemble cleanly on plate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LIVE WoZ CONSOLE ==================== -->
+    <section id="tab-live" class="tab-panel">
+      <div class="live-grid">
+        <!-- LEFT COLUMN: TIMERS, ERRORS & 4-MISSION TELEMETRY -->
+        <div class="live-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Task Phase Stopwatches</h3>
+              <button id="btnResetPhaseTimers" class="btn btn-xs btn-ghost" title="Reset T1/T2/T3 timers">Reset</button>
+            </div>
+            <div class="phase-timer-list">
+              <div class="phase-row" data-phase="t1">
+                <div>
+                  <div class="phase-name">T1 · Navigate <span class="target-tag">&le; 30s</span></div>
+                  <div class="phase-sub">Door entry &rarr; Seated at chair</div>
+                </div>
+                <div class="phase-ctrl">
+                  <span id="valT1" class="mono-time">00.0s</span>
+                  <button class="btn btn-sm btn-phase" data-phase-btn="t1">Start</button>
+                </div>
+              </div>
+              <div class="phase-row" data-phase="t2">
+                <div>
+                  <div class="phase-name">T2 · Find <span class="target-tag">0 Distractors</span></div>
+                  <div class="phase-sub">Table scan &rarr; 3 correct items</div>
+                </div>
+                <div class="phase-ctrl">
+                  <span id="valT2" class="mono-time">00.0s</span>
+                  <button class="btn btn-sm btn-phase" data-phase-btn="t2">Start</button>
+                </div>
+              </div>
+              <div class="phase-row" data-phase="t3">
+                <div>
+                  <div class="phase-name">T3 · Make PB&amp;J <span class="target-tag">&le; 180s</span></div>
+                  <div class="phase-sub">Assembly start &rarr; Finished on plate</div>
+                </div>
+                <div class="phase-ctrl">
+                  <span id="valT3" class="mono-time">00.0s</span>
+                  <button class="btn btn-sm btn-phase" data-phase-btn="t3">Start</button>
+                </div>
+              </div>
+              <div class="phase-total-row">
+                <span>Total Task Duration</span>
+                <strong id="valTotal" class="mono-time total-time">00.0s</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Error Log (PDF §4A &amp; §5)</h3>
+              <span class="badge badge-warn">1-Click Tally</span>
+            </div>
+            <div class="tally-group">
+              <div class="tally-title">Navigation &amp; Handling Errors</div>
+              <div class="tally-grid-2">
+                <button class="tally-btn" data-tally="errors.collisions"><span>Collision</span><strong id="cntCollisions">0</strong></button>
+                <button class="tally-btn" data-tally="errors.hesitations5s"><span>Hesitation &gt;5s</span><strong id="cntHesitations">0</strong></button>
+                <button class="tally-btn" data-tally="errors.offCourse"><span>Off-Course</span><strong id="cntOffCourse">0</strong></button>
+                <button class="tally-btn" data-tally="errors.droppedUtensil"><span>Drop Utensil</span><strong id="cntDropUtensil">0</strong></button>
+                <button class="tally-btn" data-tally="errors.knockedItem"><span>Knock Item</span><strong id="cntKnockItem">0</strong></button>
+                <button class="tally-btn" data-tally="errors.spills"><span>Spill / Mess</span><strong id="cntSpills">0</strong></button>
+              </div>
+              <div class="tally-title mt-10">Distractor Jars Touched / Selected</div>
+              <div class="tally-grid-2">
+                <button class="tally-btn warn" data-tally="errors.distractors.chocolateSpread"><span>Choc Spread</span><strong id="cntDistChoc">0</strong></button>
+                <button class="tally-btn warn" data-tally="errors.distractors.almondButter"><span>Almond Butter</span><strong id="cntDistAlmond">0</strong></button>
+                <button class="tally-btn warn" data-tally="errors.distractors.mayo"><span>Mayo</span><strong id="cntDistMayo">0</strong></button>
+                <button class="tally-btn warn" data-tally="errors.distractors.other"><span>Other Wrong</span><strong id="cntDistOther">0</strong></button>
+              </div>
+              <div class="indep-row mt-10">
+                <span>Completed Independently?</span>
+                <div class="btn-group">
+                  <button id="btnIndepYes" class="btn btn-xs btn-secondary">Yes</button>
+                  <button id="btnIndepNo" class="btn btn-xs btn-secondary">No</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>4-Mission Live Tallies</h3>
+              <span id="liveAlignPctBadge" class="badge badge-info">Head Align: —</span>
+            </div>
+            <div class="tally-group">
+              <div class="tally-title">Mission 4: Pointing Hypothesis</div>
+              <div class="tally-grid-3">
+                <button class="tally-btn good" data-tally="missionTallies.headAligned"><span>Head Aligned</span><strong id="cntHeadAligned">0</strong></button>
+                <button class="tally-btn warn" data-tally="missionTallies.headMisaligned"><span>Head Off</span><strong id="cntHeadMisaligned">0</strong></button>
+                <button class="tally-btn" data-tally="missionTallies.handCaneOnly"><span>Hand/Cane Only</span><strong id="cntHandCane">0</strong></button>
+              </div>
+              <div class="tally-title mt-10">Mission 2: Actuation Mechanics</div>
+              <div class="tally-grid-2">
+                <button class="tally-btn good" data-tally="missionTallies.tapClean"><span>Tap Clean</span><strong id="cntTapClean">0</strong></button>
+                <button class="tally-btn warn" data-tally="missionTallies.tapAwkward"><span>Tap Awkward</span><strong id="cntTapAwkward">0</strong></button>
+                <button class="tally-btn good" data-tally="missionTallies.voiceWakeWord"><span>Voice Wake</span><strong id="cntVoiceWake">0</strong></button>
+                <button class="tally-btn" data-tally="missionTallies.spontaneousSpeech"><span>Spontaneous</span><strong id="cntSpontSpeech">0</strong></button>
+              </div>
+              <div class="tally-title mt-10">Mission 1: Ergonomics</div>
+              <div class="tally-grid-2">
+                <button class="tally-btn" data-tally="missionTallies.glassesAdjustments"><span>Adjust Frame</span><strong id="cntAdjust">0</strong></button>
+                <button class="tally-btn warn" data-tally="missionTallies.discomfortFlags"><span>Discomfort</span><strong id="cntDiscomfort">0</strong></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER COLUMN: VERBOSITY, QUICK CUE BANK, AD-HOC GEMINI TTS -->
+        <div class="live-col live-col-center">
+          <div class="card">
+            <div class="cue-toolbar">
+              <div class="category-tabs" role="tablist">
+                <button class="cat-tab active" data-cat="navigate">1. Navigate</button>
+                <button class="cat-tab" data-cat="find">2. Find</button>
+                <button class="cat-tab" data-cat="make">3. Make</button>
+                <button class="cat-tab" data-cat="system">System &amp; Pointing</button>
+                <button class="cat-tab" data-cat="custom">Custom</button>
+              </div>
+              <div class="verbosity-switch" title="Mission 3: Select AI response verbosity">
+                <span class="v-label">Verbosity:</span>
+                <button class="v-btn" data-verbosity="terse">Terse</button>
+                <button class="v-btn active" data-verbosity="balanced">Balanced</button>
+                <button class="v-btn" data-verbosity="verbose">Verbose</button>
+              </div>
+            </div>
+
+            <div class="cue-options-bar">
+              <label class="checkbox-inline">
+                <input id="chkAutoPairHaptic" type="checkbox" checked />
+                <span>Auto-trigger suggested temple haptic with cue</span>
+              </label>
+              <span class="hint-text">Hotkeys: <kbd>1</kbd>–<kbd>9</kbd> trigger cues · <kbd>/</kbd> free text</span>
+            </div>
+
+            <div id="cueGrid" class="cue-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Ad-Hoc Voice Composer</h3>
+              <span class="badge badge-info">Unplanned User Questions</span>
+            </div>
+            <div class="chips-row" id="spatialChipsRow"></div>
+            <div class="adhoc-row">
+              <input id="inpAdhocText" type="text" placeholder="Type any unplanned AI response and press Enter... (Shortcut: /)" />
+              <select id="selAdhocStyle" class="select-compact" title="Speech delivery style"></select>
+              <select id="selAdhocHaptic" class="select-compact" title="Optional paired haptic">
+                <option value="none">No Haptic</option>
+                <option value="left_nudge">Haptic: Left Nudge</option>
+                <option value="right_nudge">Haptic: Right Nudge</option>
+                <option value="both_ack">Haptic: Double Ack</option>
+                <option value="both_warn">Haptic: Hazard Warn</option>
+              </select>
+            </div>
+            <div class="adhoc-actions">
+              <button id="btnSpeakAdhoc" class="btn btn-primary">▶ Speak Now</button>
+              <button id="btnSaveCustomCue" class="btn btn-secondary">+ Save as Custom Cue</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Spatial Open-Ear Audio Pings</h3>
+              <span class="badge badge-neutral">Stereo Web Audio</span>
+            </div>
+            <div class="ping-bar">
+              <button id="btnPingLeft" class="btn btn-secondary">◀ Ping Left</button>
+              <button id="btnPingCenter" class="btn btn-secondary">● Ping Center</button>
+              <button id="btnPingRight" class="btn btn-secondary">Ping Right ▶</button>
+              <button id="btnChimeSuccess" class="btn btn-good">✓ Success Chime</button>
+              <button id="btnToneWarning" class="btn btn-warn">! Hazard Tone</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: BLE HAPTIC GLASSES, QUALITATIVE NOTES & TIMELINE -->
+        <div class="live-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Haptic Glasses Controller</h3>
+              <span id="bleBadge" class="badge badge-neutral">Demo Mode</span>
+            </div>
+
+            <div class="glasses-viz" aria-label="Live glasses temple vibration preview">
+              <svg viewBox="0 0 320 115" class="glasses-svg">
+                <!-- Left temple -->
+                <path id="svgLeftTemple" class="temple-path" d="M 22 42 L 84 36 L 84 48 L 22 52 Z" />
+                <circle id="svgLeftMotor" class="motor-dot" cx="52" cy="44" r="10" />
+                <text x="52" y="72" text-anchor="middle" class="svg-label">LEFT</text>
+                <!-- Frame front -->
+                <rect x="84" y="26" width="60" height="44" rx="10" class="frame-rim" />
+                <rect x="176" y="26" width="60" height="44" rx="10" class="frame-rim" />
+                <path d="M 144 40 Q 160 32 176 40" class="frame-bridge" />
+                <circle cx="151" cy="54" r="3" class="eog-pad" />
+                <circle cx="169" cy="54" r="3" class="eog-pad" />
+                <text x="160" y="88" text-anchor="middle" class="svg-sub">EOG + Camera</text>
+                <!-- Right temple -->
+                <path id="svgRightTemple" class="temple-path" d="M 236 36 L 298 42 L 298 52 L 236 48 Z" />
+                <circle id="svgRightMotor" class="motor-dot" cx="268" cy="44" r="10" />
+                <text x="268" y="72" text-anchor="middle" class="svg-label">RIGHT</text>
+              </svg>
+              <div id="hapticLiveReadout" class="haptic-readout">Idle (0 / 0)</div>
+            </div>
+
+            <div class="haptic-quick-grid">
+              <button id="btnHapLeftNudge" class="btn btn-secondary">◀ Left Nudge <kbd>Q</kbd></button>
+              <button id="btnHapRightNudge" class="btn btn-secondary">Right Nudge ▶ <kbd>E</kbd></button>
+              <button id="btnHapLeftWarn" class="btn btn-warn">◀ Left Warn <kbd>⇧Q</kbd></button>
+              <button id="btnHapRightWarn" class="btn btn-warn">Right Warn ▶ <kbd>⇧E</kbd></button>
+              <button id="btnHapDoubleAck" class="btn btn-secondary">Both 2x Ack</button>
+              <button id="btnHapTripleWarn" class="btn btn-warn">Both 3x Stop</button>
+              <button id="btnHapSweepLR" class="btn btn-secondary">Sweep L &rarr; R</button>
+              <button id="btnHapSweepRL" class="btn btn-secondary">Sweep R &rarr; L</button>
+            </div>
+
+            <details class="custom-haptic-box">
+              <summary>Custom Intensity / Duration / Pattern</summary>
+              <div class="custom-haptic-inner">
+                <div class="slider-row">
+                  <label for="rngLeftInt">Left PWM: <strong id="lblLeftInt">160</strong></label>
+                  <input id="rngLeftInt" type="range" min="0" max="255" value="160" />
+                </div>
+                <div class="slider-row">
+                  <label for="rngRightInt">Right PWM: <strong id="lblRightInt">160</strong></label>
+                  <input id="rngRightInt" type="range" min="0" max="255" value="160" />
+                </div>
+                <div class="slider-row">
+                  <label for="rngHapDur">Duration: <strong id="lblHapDur">350</strong> ms</label>
+                  <input id="rngHapDur" type="range" min="60" max="2000" step="20" value="350" />
+                </div>
+                <div class="field">
+                  <label for="selHapPattern">Pattern</label>
+                  <select id="selHapPattern"></select>
+                </div>
+                <div class="btn-row">
+                  <button id="btnHapCustomSend" class="btn btn-primary btn-sm">Send Custom Pulse</button>
+                  <button id="btnHapStop" class="btn btn-danger btn-sm">Stop Motors</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Think-Aloud &amp; Qualitative Note</h3>
+              <span class="badge badge-neutral">Wizard 1 / 2</span>
+            </div>
+            <div class="note-composer">
+              <select id="selNoteTag" class="select-compact">
+                <option value="Think-Aloud">Think-Aloud Quote</option>
+                <option value="Mission 1: Ergonomics">M1: Ergonomics</option>
+                <option value="Mission 2: Actuation">M2: Actuation</option>
+                <option value="Mission 3: Verbosity">M3: Verbosity</option>
+                <option value="Mission 4: Pointing">M4: Pointing</option>
+                <option value="Lag / MisID">Lag / Misidentification</option>
+              </select>
+              <div class="note-input-row">
+                <input id="inpQuickNote" type="text" placeholder="Log quote or observation &amp; press Enter..." />
+                <button id="btnAddQuickNote" class="btn btn-sm btn-primary">Log</button>
+              </div>
+            </div>
+            <div id="liveEventFeed" class="event-feed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: NASA-TLX & SUS ==================== -->
+    <section id="tab-instruments" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Document 1: NASA-TLX Rating Sheet</h2>
+              <div class="card-sub">20-point scale (0–20). Target H3: Raw TLX &lt; 40</div>
+            </div>
+            <div id="tlxScoreBadge" class="score-pill">TLX: — / 100</div>
+          </div>
+          <div id="nasaTlxContainer" class="instrument-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Document 2: System Usability Scale (SUS)</h2>
+              <div class="card-sub">1 = Strongly Disagree, 5 = Strongly Agree. Target H3: SUS &gt; 75</div>
+            </div>
+            <div id="susScoreBadge" class="score-pill">SUS: — / 100</div>
+          </div>
+          <div id="susContainer" class="instrument-list"></div>
+          <div class="sus-formula-note">
+            Scoring (PDF §6): Odd items = Rating &minus; 1 | Even items = 5 &minus; Rating | Composite = (Sum) &times; 2.5
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 4-MISSION DEBRIEF ==================== -->
+    <section id="tab-debrief" class="tab-panel">
+      <div class="grid-2">
+        <!-- Mission 1 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Mission 1: Ergonomics (&gt;10 Min Wear)</h2>
+            <span id="m1LiveStats" class="badge badge-info">Wear: 00:00</span>
+          </div>
+          <div class="form-stack">
+            <div class="field">
+              <label>Overall comfort after wearing the prototype + simulated EOG electrodes (1 = Painful, 5 = Forgot I was wearing them)</label>
+              <div id="m1ComfortRating" class="rating-pills" data-scale="5"></div>
+            </div>
+            <div class="field">
+              <label>Could you wear these glasses comfortably for more than 10 minutes?</label>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-choice" data-field="debrief.m1WearMoreThan10Min" data-val="yes">Yes (&gt;10 min)</button>
+                <button class="btn btn-sm btn-choice" data-field="debrief.m1WearMoreThan10Min" data-val="no">No (&lt;10 min)</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Pressure Points or Discomfort Locations</label>
+              <div id="m1PressureContainer" class="checkbox-grid"></div>
+            </div>
+            <div class="field">
+              <label for="txtM1Notes">Ergonomics Notes (Nose EOG pads, weight, temple vibrators)</label>
+              <textarea id="txtM1Notes" rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mission 2 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Mission 2: Actuation Mechanics</h2>
+            <span id="m2LiveStats" class="badge badge-info">Tap: 0 | Voice: 0</span>
+          </div>
+          <div class="form-stack">
+            <div class="field">
+              <label>How natural did tapping the right temple feel? (1 = Awkward, 5 = Very Natural)</label>
+              <div id="m2TapNaturalness" class="rating-pills" data-scale="5"></div>
+            </div>
+            <div class="field">
+              <label>How natural did voice wake-word commands feel? (1 = Awkward, 5 = Very Natural)</label>
+              <div id="m2VoiceNaturalness" class="rating-pills" data-scale="5"></div>
+            </div>
+            <div class="field">
+              <label>Social awkwardness in public? (1 = Very Embarrassing, 5 = Completely Discreet)</label>
+              <div id="m2SocialAwkwardness" class="rating-pills" data-scale="5"></div>
+            </div>
+            <div class="field">
+              <label>Preferred Actuation Method Given the Choice</label>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-choice" data-field="debrief.m2PreferredMode" data-val="Temple Tap">Temple Tap</button>
+                <button class="btn btn-sm btn-choice" data-field="debrief.m2PreferredMode" data-val="Voice Wake-Word">Voice Wake-Word</button>
+                <button class="btn btn-sm btn-choice" data-field="debrief.m2PreferredMode" data-val="Hybrid">Hybrid (Both)</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="txtM2Notes">Actuation Observations &amp; Quotes</label>
+              <textarea id="txtM2Notes" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mission 3 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Mission 3: Semantic Verbosity &amp; Haptics</h2>
+            <span id="m3LiveStats" class="badge badge-info">Cues: 0 | Haptics: 0</span>
+          </div>
+          <div class="form-stack">
+            <div class="field">
+              <label>Information load (1 = Far Too Little, 3 = Just Right, 5 = Overwhelming / Annoying)</label>
+              <div id="m3OverloadRating" class="rating-pills" data-scale="5"></div>
+            </div>
+            <div class="field">
+              <label>Preferred Response Verbosity</label>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-choice" data-field="debrief.m3PreferredVerbosity" data-val="terse">Terse</button>
+                <button class="btn btn-sm btn-choice" data-field="debrief.m3PreferredVerbosity" data-val="balanced">Balanced</button>
+                <button class="btn btn-sm btn-choice" data-field="debrief.m3PreferredVerbosity" data-val="verbose">Verbose</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Clock-Position Clarity ("2 o'clock, behind bread") (1–5)</label>
+              <div id="m3ClockClarity" class="rating-pills" data-scale="5"></div>
+            </div>
+            <div class="field">
+              <label>Temple Haptic Helpfulness (Left/Right warnings &amp; nudges) (1–5)</label>
+              <div id="m3HapticHelpfulness" class="rating-pills" data-scale="5"></div>
+            </div>
+            <div class="field">
+              <label>Did open-ear audio preserve ambient hearing? (1 = Blocked world, 5 = Fully aware)</label>
+              <div id="m3AmbientHearing" class="rating-pills" data-scale="5"></div>
+            </div>
+            <div class="field">
+              <label for="txtM3Notes">Verbosity &amp; Multimodal Notes</label>
+              <textarea id="txtM3Notes" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mission 4 + General Debrief -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Mission 4: Pointing Hypothesis &amp; Debrief</h2>
+            <span id="m4LiveStats" class="badge badge-info">Head Align: —</span>
+          </div>
+          <div class="form-stack">
+            <div class="field">
+              <label for="selM4ObserverPattern">Observer Synthesis: Did the user point their head toward objects touched by hand or cane?</label>
+              <select id="selM4ObserverPattern">
+                <option value="">— Select observed behavior —</option>
+                <option value="Consistently oriented head">Consistently oriented head toward target</option>
+                <option value="Mixed (head moved only when prompted)">Mixed — moved head only when prompted</option>
+                <option value="Kept head fixed / used hands & cane only">Kept head fixed — searched with hands/cane only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selM4SelfReport">Participant Self-Report: Did turning your head toward objects feel natural?</label>
+              <select id="selM4SelfReport">
+                <option value="">— Select participant feedback —</option>
+                <option value="Felt completely natural">Felt completely natural</option>
+                <option value="Needed brief reminder">Needed brief reminder / learning</option>
+                <option value="Felt unnatural / prefer fixed wide FOV">Felt unnatural — prefer wide FOV without head aiming</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="txtM4Notes">Cane vs Hand Head-Aiming Notes (FOV implications for camera placement)</label>
+              <textarea id="txtM4Notes" rows="2"></textarea>
+            </div>
+            <div class="field">
+              <label for="txtDebriefAudio">General Debrief (PDF §4B): Voice naturalness, audio volume &amp; perceived lag</label>
+              <textarea id="txtDebriefAudio" rows="2" placeholder="Did the Gemini voice feel helpful and trustworthy? Any lag or misidentification?"></textarea>
+            </div>
+            <div class="field">
+              <label for="txtOpenQuotes">Key Participant Quotes / Feature Requests</label>
+              <textarea id="txtOpenQuotes" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: STUDY REPORT & EXPORT ==================== -->
+    <section id="tab-report" class="tab-panel">
+      <div class="card no-print">
+        <div class="card-header">
+          <h2>Data Export &amp; Backup</h2>
+          <div class="btn-row">
+            <button id="btnExportSessionJson" class="btn btn-secondary">Export Current Session (JSON)</button>
+            <button id="btnExportAllJson" class="btn btn-secondary">Export All Sessions (JSON)</button>
+            <button id="btnExportAllCsv" class="btn btn-primary">Export All Sessions (CSV)</button>
+            <label class="btn btn-secondary file-btn">
+              Import JSON <input id="inpImportJson" type="file" accept=".json,application/json" hidden />
+            </label>
+            <button id="btnPrintReport" class="btn btn-secondary">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header">
+          <h2>Observer Metric Log Sheet (PDF §5) — <span id="repParticipantTitle">P-01</span></h2>
+          <span id="repConditionBadge" class="badge badge-info">AI Active</span>
+        </div>
+        <div id="observerLogSheet" class="log-sheet-wrap"></div>
+        <div class="form-grid mt-12">
+          <div class="field">
+            <label for="txtLagMisid">Any Lag or Misidentification Notes (PDF §5)</label>
+            <textarea id="txtLagMisid" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header">
+          <h2>Cross-Participant Study Summary (H1–H3 &amp; 4 Missions)</h2>
+          <span id="repSessionCount" class="badge badge-neutral">1 Session</span>
+        </div>
+        <div id="studySummaryContainer" class="summary-grid"></div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header">
+          <h3>Full Session Event Timeline</h3>
+          <span id="repEventCount" class="badge badge-neutral">0 events</span>
+        </div>
+        <div id="reportTimeline" class="event-feed event-feed-tall"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VOICE & AUDIO SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">Voice &amp; Audio Settings</h2>
+        <button id="btnCloseSettings" class="btn btn-sm btn-ghost">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-stack">
+          <div class="field">
+            <label for="selBrowserVoice">Voice (Defaults to Google UK English)</label>
+            <div class="note-input-row">
+              <select id="selBrowserVoice"></select>
+              <button id="btnRefreshVoices" type="button" class="btn btn-sm btn-secondary" title="Reload browser voices">↻</button>
+              <button id="btnTestVoice" type="button" class="btn btn-sm btn-primary">Test Voice</button>
+            </div>
+            <small class="hint-text">Tip: Open in <strong>Google Chrome</strong> for <em>Google UK English Female / Male</em> voices (or Microsoft Edge for Microsoft Natural UK voices).</small>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="rngSpeechRate">Speaking Speed: <strong id="lblSpeechRate">1.00x</strong></label>
+              <input id="rngSpeechRate" type="range" min="0.75" max="1.40" step="0.05" value="1.00" />
+            </div>
+            <div class="field">
+              <label for="rngSpeechPitch">Voice Pitch: <strong id="lblSpeechPitch">1.00</strong></label>
+              <input id="rngSpeechPitch" type="range" min="0.80" max="1.20" step="0.05" value="1.00" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rngTtsVolume">Master Volume: <strong id="lblTtsVolume">100%</strong></label>
+            <input id="rngTtsVolume" type="range" min="10" max="100" value="100" />
+          </div>
+
+          <div class="shortcuts-box">
+            <strong>Live WoZ Keyboard Shortcuts</strong>
+            <div class="shortcuts-grid">
+              <span><kbd>1</kbd>–<kbd>9</kbd> Speak cue #1–#9 in active tab</span>
+              <span><kbd>/</kbd> Focus ad-hoc voice input</span>
+              <span><kbd>Q</kbd> / <kbd>E</kbd> Left / Right gentle temple nudge</span>
+              <span><kbd>⇧Q</kbd> / <kbd>⇧E</kbd> Left / Right hazard warning</span>
+              <span><kbd>Esc</kbd> Emergency STOP all audio &amp; haptics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnSaveSettings" class="btn btn-primary">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/tts.js"></script>
+  <script src="js/ble.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
