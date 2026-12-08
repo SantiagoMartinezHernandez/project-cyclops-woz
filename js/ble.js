@@ -13,6 +13,7 @@
   const CMD_STOP = 0x00;
   const CMD_PULSE = 0x01;
   const CMD_CONTINUOUS = 0x02;
+  const CMD_CONFIG_TAP_HAPTIC = 0x03;
 
   let device = null;
   let server = null;
@@ -166,8 +167,10 @@
     const pattern = clampByte(patternId);
 
     const packet = new Uint8Array([cmdType, left, right, durUnits, pattern]);
-    const effectiveDur = cmdType === CMD_CONTINUOUS ? 5000 : durUnits * 10;
-    emitVisual(cmdType === CMD_STOP ? 0 : left, cmdType === CMD_STOP ? 0 : right, effectiveDur, pattern);
+    if (cmdType !== CMD_CONFIG_TAP_HAPTIC) {
+      const effectiveDur = cmdType === CMD_CONTINUOUS ? 5000 : durUnits * 10;
+      emitVisual(cmdType === CMD_STOP ? 0 : left, cmdType === CMD_STOP ? 0 : right, effectiveDur, pattern);
+    }
 
     if (connected && cmdChar) {
       try {
@@ -201,6 +204,16 @@
     return sendPacket(CMD_STOP, 0, 0, 0, 0);
   }
 
+  function setTapHaptic(enabled, intensity = 155, durationMs = 80, side = 0) {
+    return sendPacket(
+      CMD_CONFIG_TAP_HAPTIC,
+      enabled ? 1 : 0,
+      clampByte(intensity),
+      durationMs,
+      clampByte(side)
+    );
+  }
+
   function getStatus() {
     return {
       connected,
@@ -223,6 +236,7 @@
     pulse,
     continuous,
     stopAll,
+    setTapHaptic,
     getStatus
   };
 })(window);

@@ -7,7 +7,7 @@
  *   - Left coin ERM motor driver  -> GPIO 6 (via NPN/MOSFET low-side switch + flyback diode)
  *   - Right coin ERM motor driver -> GPIO 7 (via NPN/MOSFET low-side switch + flyback diode)
  *   - Onboard status LED          -> GPIO 10
- *   - Optional temple tap button  -> GPIO 3 (active LOW to GND, INPUT_PULLUP)
+ *   - Temple tap capacitive sensor -> GPIO 3 (TTP223 active HIGH by default; see TAP_ACTIVE_HIGH)
  *   - Optional battery divider    -> GPIO 0 (set ENABLE_BATTERY_ADC 1 if 100k/100k divider fitted)
  *
  * BLE Protocol (matches js/ble.js identically):
@@ -17,7 +17,8 @@
  *   STATUS Char : 19b10002-e8f2-537e-4f6c-d104768a1214 (READ | NOTIFY)
  *
  *   CMD Packet (5 bytes):
- *     [0] cmdType         : 0x00 = STOP, 0x01 = Timed Pattern Pulse, 0x02 = Continuous (5s watchdog)
+ *     [0] cmdType         : 0x00 = STOP, 0x01 = Timed Pattern Pulse, 0x02 = Continuous (5s watchdog),
+ *                           0x03 = Configure Tap Haptic Tick [0x03, enabled(0|1), intensity(0..255), dur_x10ms, side(0=R,1=L,2=Both)]
  *     [1] leftIntensity   : 0..255 PWM
  *     [2] rightIntensity  : 0..255 PWM
  *     [3] duration_x10ms  : 1..255 -> 10ms..2550ms
@@ -44,6 +45,8 @@
 #define RIGHT_MOTOR_PIN     7
 #define STATUS_LED_PIN      10
 #define TAP_SENSOR_PIN      3
+#define TAP_ACTIVE_HIGH     1     // 1 = Capacitive touch sensor (e.g., TTP223 active HIGH); 0 = Mechanical button to GND
+#define TAP_COOLDOWN_MS     220   // Cooldown between consecutive tap detections
 #define BATTERY_ADC_PIN     0
 
 #define ENABLE_BATTERY_ADC  0     // Set to 1 if a 100k/100k voltage divider is wired from BAT+ to GPIO 0
@@ -112,8 +115,13 @@ struct HapticState {
 
 // Tap switch & status state
 uint8_t tapCounter = 0;
-int lastTapReading = HIGH;
+int lastTapReading = TAP_ACTIVE_HIGH ? LOW : HIGH;
 uint32_t lastTapDebounceMs = 0;
+uint32_t lastTapTriggerMs = 0;
+bool tapHapticEnabled = false;
+uint8_t tapHapticIntensity = 155;
+uint32_t tapHapticDurationMs = 80;
+uint8_t tapHapticSide = 0; // 0 = Right, 1 = Left, 2 = Both
 uint32_t lastStatusNotifyMs = 0;
 uint32_t lastLedToggleMs = 0;
 bool ledState = false;
@@ -303,7 +311,7 @@ void setup() {
   Serial.begin(115200);
   pinMode(STATUS_LED_PIN, OUTPUT);
   digitalWrite(STATUS_LED_PIN, LOW);
-  pinMode(TAP_SENSOR_PIN, INPUT_PULLUP);
+  pinMode(TAP_SENSOR_PIN, TAP_ACTIVE_HIGH ? INPUT_PULLDOWN : INPUT_PULLUP);
 
   setupPwmPin(LEFT_MOTOR_PIN, LEFT_PWM_CH);
   setupPwmPin(RIGHT_MOTOR_PIN, RIGHT_PWM_CH);
@@ -389,6 +397,11 @@ void loop() {
       haptic.patternId = pat;
       haptic.startMs = nowMs;
       evaluatePattern(nowMs);
+    } else if (cmd == 0x03) {
+      tapHapticEnabled = (left != 0);
+      if (right > 0) tapHapticIntensity = right;
+      if (durUnits > 0) tapHapticDurationMs = (uint32_t)durUnits * 10UL;
+      tapHapticSide = pat;
     }
     sendStatusNotification(nowMs);
   }
@@ -396,13 +409,26 @@ void loop() {
   // 3. Update active haptic pattern
   evaluatePattern(nowMs);
 
-  // 4. Optional physical temple tap switch (active LOW on GPIO 3)
+  // 4. Capacitive temple tap sensor on GPIO 3
   int tapRead = digitalRead(TAP_SENSOR_PIN);
-  if (tapRead != lastTapReading && (nowMs - lastTapDebounceMs) > 60) {
+  if (tapRead != lastTapReading && (nowMs - lastTapDebounceMs) > 40) {
     lastTapDebounceMs = nowMs;
     lastTapReading = tapRead;
-    if (tapRead == LOW) {
+    bool pressed = TAP_ACTIVE_HIGH ? (tapRead == HIGH) : (tapRead == LOW);
+    if (pressed && (nowMs - lastTapTriggerMs) >= TAP_COOLDOWN_MS) {
+      lastTapTriggerMs = nowMs;
       tapCounter++;
+      Serial.printf("Capacitive temple tap #%u (haptic=%s)\n", tapCounter, tapHapticEnabled ? "ON" : "OFF");
+      if (tapHapticEnabled && !haptic.active) {
+        haptic.active = true;
+        haptic.cmdType = 0x01;
+        haptic.targetLeft = (tapHapticSide == 1 || tapHapticSide == 2) ? tapHapticIntensity : 0;
+        haptic.targetRight = (tapHapticSide == 0 || tapHapticSide == 2) ? tapHapticIntensity : 0;
+        haptic.durationMs = tapHapticDurationMs;
+        haptic.patternId = 0;
+        haptic.startMs = nowMs;
+        evaluatePattern(nowMs);
+      }
       sendStatusNotification(nowMs);
     }
   }

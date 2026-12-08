@@ -187,6 +187,10 @@
     updatePhaseTimersUI();
   }
 
+  function getUiVerbosity(s) {
+    return s && s.verbosityCondition === 'verbose' ? 'verbose' : 'terse';
+  }
+
   // ==================== CUES & GEMINI TTS ====================
   function getVisibleCues() {
     const s = getSession();
@@ -201,14 +205,14 @@
       }));
     }
     const lang = s.language || 'en';
-    const verb = s.verbosityCondition || 'balanced';
+    const verb = getUiVerbosity(s);
     return D.CUE_BANK.filter((c) => c.category === activeCueCat).map((c) => ({
       id: c.id,
       category: c.category,
       tag: c.tag,
       haptic: c.haptic,
       labelText: (c.label && (c.label[lang] || c.label.en)) || c.id,
-      utterance: (c.text && c.text[lang] && c.text[lang][verb]) || c.text.en.balanced
+      utterance: (c.text && c.text[lang] && c.text[lang][verb]) || c.text.en.terse
     }));
   }
 
@@ -245,7 +249,7 @@
 
   async function triggerCue(cue, cardEl = null) {
     const s = getSession();
-    const verb = s.verbosityCondition || 'balanced';
+    const verb = getUiVerbosity(s);
     s.missionTallies.voiceCuesByVerbosity[verb] = (s.missionTallies.voiceCuesByVerbosity[verb] || 0) + 1;
 
     if ($('chkAutoPairHaptic').checked && cue.haptic) {
@@ -277,7 +281,7 @@
     if (!text) return;
 
     const s = getSession();
-    const verb = s.verbosityCondition || 'balanced';
+    const verb = getUiVerbosity(s);
     s.missionTallies.voiceCuesByVerbosity[verb] = (s.missionTallies.voiceCuesByVerbosity[verb] || 0) + 1;
 
     const hapChoice = $('selAdhocHaptic').value;
@@ -701,10 +705,12 @@
     $('inpDate').value = s.date || '';
     $('selVisionProfile').value = s.visionProfile || 'Legally Blind';
     $('selCondition').value = s.condition || 'AI Active';
-    $('selVerbosityCondition').value = s.verbosityCondition || 'balanced';
+    const uiVerbosity = getUiVerbosity(s);
+    $('selVerbosityCondition').value = uiVerbosity;
     $('selActuationMode').value = s.actuationMode || 'Choice (Tap or Voice)';
     $('selLanguage').value = s.language || 'en';
     $('inpResearchers').value = s.researchers || '';
+    $('chkAutoPairHaptic').checked = (s.condition || 'AI Active') === 'AI Active';
 
     $('selMobilityAid').value = s.preTest.mobilityAid || 'White Cane';
     $('txtKitchenStrategies').value = s.preTest.kitchenStrategies || '';
@@ -718,7 +724,7 @@
 
     // Live verbosity switch
     document.querySelectorAll('.v-btn').forEach((b) => {
-      b.classList.toggle('active', b.dataset.verbosity === s.verbosityCondition);
+      b.classList.toggle('active', b.dataset.verbosity === uiVerbosity);
     });
 
     updateWearTimerUI();
@@ -842,6 +848,7 @@
       if (wearRunning) toggleWearTimer(false);
       stopPhaseTicker();
       const s = Store.createSession(nextParticipantId());
+      s.verbosityCondition = 'terse';
       sessions.push(s);
       activeId = s.id;
       persist();
@@ -876,6 +883,7 @@
       }
       try {
         const res = await BLE.connect();
+        await BLE.setTapHaptic($('chkTapHaptic').checked);
         addEvent('system', 'BLE connected to ' + res.deviceName);
       } catch (err) {
         showBanner(err.message);
@@ -925,7 +933,10 @@
     bindField('inpParticipantId', 'participantId', renderSessionSelect);
     bindField('inpDate', 'date', renderSessionSelect);
     bindField('selVisionProfile', 'visionProfile');
-    bindField('selCondition', 'condition', renderSessionSelect);
+    bindField('selCondition', 'condition', (cond) => {
+      $('chkAutoPairHaptic').checked = cond === 'AI Active';
+      renderSessionSelect();
+    });
     bindField('selVerbosityCondition', 'verbosityCondition', () => syncAllFromSession());
     bindField('selActuationMode', 'actuationMode');
     bindField('selLanguage', 'language', (lang) => {
@@ -1064,6 +1075,13 @@
     });
     $('btnHapStop').addEventListener('click', () => BLE.stopAll());
 
+    $('chkTapHaptic').addEventListener('change', async (e) => {
+      uiPrefs.tapHaptic = Boolean(e.target.checked);
+      saveUiPrefs();
+      await BLE.setTapHaptic(uiPrefs.tapHaptic);
+      addEvent('system', 'Tap haptic tick ' + (uiPrefs.tapHaptic ? 'enabled' : 'disabled'));
+    });
+
     // Quick Qualitative Notes
     const submitNote = () => {
       const inp = $('inpQuickNote');
@@ -1177,12 +1195,12 @@
 
   // ==================== UI THEME & FONT SCALE ====================
   const UI_PREFS_KEY = 'cyclops_ui_prefs_v1';
-  let uiPrefs = { theme: 'light', fontScale: 'md' };
+  let uiPrefs = { theme: 'light', fontScale: 'md', tapHaptic: true };
 
   function loadUiPrefs() {
     try {
       const raw = localStorage.getItem(UI_PREFS_KEY);
-      if (raw) uiPrefs = Object.assign({ theme: 'light', fontScale: 'md' }, JSON.parse(raw));
+      if (raw) uiPrefs = Object.assign({ theme: 'light', fontScale: 'md', tapHaptic: true }, JSON.parse(raw));
     } catch (_) {}
     applyUiPrefs();
   }
@@ -1207,6 +1225,10 @@
     if (fontBtn) {
       const labels = { md: 'A Text', lg: 'A+ Large', xl: 'A++ XL' };
       fontBtn.textContent = labels[scale];
+    }
+    const tapChk = $('chkTapHaptic');
+    if (tapChk) {
+      tapChk.checked = uiPrefs.tapHaptic !== false;
     }
   }
 
@@ -1238,7 +1260,11 @@
         s.missionTallies.tapClean++;
         persist();
         renderTalliesUI();
-        addEvent('system', `Hardware Temple Tap detected (#${counter})`);
+        if ($('chkTapHaptic').checked) {
+          updateGlassesVisual(0, 155);
+          setTimeout(() => updateGlassesVisual(0, 0), 120);
+        }
+        addEvent('system', `Capacitive Temple Tap detected (#${counter})`);
         TTS.pingRight();
       },
       onLog: (msg) => showBanner(msg)

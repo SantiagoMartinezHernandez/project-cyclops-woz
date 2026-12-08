@@ -98,19 +98,19 @@
       label: { en: 'Table Ahead', fr: 'Table devant', de: 'Tisch voraus' },
       text: {
         en: {
-          terse: 'Table, four steps ahead.',
+          terse: 'Table. 4 steps, 12 o\'clock.',
           balanced: 'Table is four steps straight ahead.',
-          verbose: 'The dining table is directly in front of you, about four steps ahead, with the chair facing you.'
+          verbose: 'Alright, the table is right ahead of you, about four easy steps forward, with your chair waiting in front of it.'
         },
         fr: {
-          terse: 'Table, quatre pas devant.',
+          terse: 'Table. 4 pas, 12 heures.',
           balanced: 'La table est à quatre pas droit devant.',
-          verbose: 'La table se trouve directement devant vous, à environ quatre pas, avec la chaise face à vous.'
+          verbose: 'Très bien, la table se trouve juste devant vous, à environ quatre petits pas, avec la chaise prête en face.'
         },
         de: {
-          terse: 'Tisch, vier Schritte voraus.',
+          terse: 'Tisch. 4 Schritte, 12 Uhr.',
           balanced: 'Der Tisch ist vier Schritte geradeaus.',
-          verbose: 'Der Tisch befindet sich direkt vor Ihnen, etwa vier Schritte voraus, der Stuhl steht bereit.'
+          verbose: 'Also, der Tisch steht direkt vor Ihnen, etwa vier ruhige Schritte voraus, und der Stuhl wartet schon davor.'
         }
       }
     },
@@ -122,19 +122,19 @@
       label: { en: 'Chair Pulled Out (L)', fr: 'Chaise tirée (G)', de: 'Stuhl herausgezogen (L)' },
       text: {
         en: {
-          terse: 'Chair pulled out left.',
+          terse: 'Hazard. Chair pulled out, 10 o\'clock.',
           balanced: 'A chair is pulled out on your left.',
-          verbose: 'Caution: a chair is pulled out into your path on your left side, about two steps ahead.'
+          verbose: 'Just a quick heads-up, someone left a chair pulled out on your left about two steps ahead, so ease around it.'
         },
         fr: {
-          terse: 'Chaise sortie à gauche.',
+          terse: 'Obstacle. Chaise sortie, 10 heures.',
           balanced: 'Une chaise est tirée sur votre gauche.',
-          verbose: 'Attention : une chaise est tirée dans votre passage sur votre gauche, à environ deux pas.'
+          verbose: 'Petit avertissement : une chaise a été laissée tirée sur votre gauche à deux pas, contournez-la doucement.'
         },
         de: {
-          terse: 'Stuhl links herausgezogen.',
+          terse: 'Gefahr. Stuhl herausgezogen, 10 Uhr.',
           balanced: 'Ein Stuhl ist links herausgezogen.',
-          verbose: 'Vorsicht: Ein Stuhl steht links in Ihrem Weg, etwa zwei Schritte vor Ihnen.'
+          verbose: 'Kurzer Hinweis: Links steht etwa zwei Schritte vor Ihnen ein Stuhl im Weg, gehen Sie einfach leicht rechts vorbei.'
         }
       }
     },
@@ -146,19 +146,19 @@
       label: { en: 'Chair 2m Left', fr: 'Chaise 2m gauche', de: 'Stuhl 2m links' },
       text: {
         en: {
-          terse: 'Chair, two meters left.',
+          terse: 'Chair. 2 meters, 10 o\'clock.',
           balanced: 'Chair located two meters ahead on your left.',
-          verbose: 'Your seat is located two meters ahead at ten o\'clock, slightly to your left.'
+          verbose: 'Your seat is right over there, about two meters ahead and slightly to your left at ten o\'clock.'
         },
         fr: {
-          terse: 'Chaise, deux mètres à gauche.',
+          terse: 'Chaise. 2 mètres, 10 heures.',
           balanced: 'Chaise située deux mètres devant à gauche.',
-          verbose: 'Votre chaise se trouve à deux mètres devant à dix heures, légèrement sur votre gauche.'
+          verbose: 'Votre chaise se trouve juste là-bas, à environ deux mètres devant vous et un peu sur votre gauche, à dix heures.'
         },
         de: {
-          terse: 'Stuhl, zwei Meter links.',
+          terse: 'Stuhl. 2 Meter, 10 Uhr.',
           balanced: 'Stuhl zwei Meter voraus auf der linken Seite.',
-          verbose: 'Ihr Stuhl befindet sich zwei Meter voraus auf zehn Uhr, leicht links von Ihnen.'
+          verbose: 'Ihr Stuhl steht genau dort vorn, etwa zwei Meter voraus und leicht links auf zehn Uhr.'
         }
       }
     },
@@ -170,19 +170,19 @@
       label: { en: 'Obstacle Left', fr: 'Obstacle gauche', de: 'Hindernis links' },
       text: {
         en: {
-          terse: 'Obstacle left.',
+          terse: 'Obstacle, 9 o\'clock. Step right.',
           balanced: 'Obstacle on your left. Step right.',
-          verbose: 'Watch out, there is an obstacle directly to your left. Take one small step to the right.'
+          verbose: 'Watch your left side — there is something in the way right next to you, so take a small step to the right.'
         },
         fr: {
-          terse: 'Obstacle à gauche.',
+          terse: 'Obstacle, 9 heures. Décalez droite.',
           balanced: 'Obstacle à gauche. Décalez à droite.',
-          verbose: 'Attention, il y a un obstacle sur votre gauche. Faites un petit pas vers la droite.'
+          verbose: 'Faites attention sur votre gauche — quelque chose bloque juste à côté de vous, décalez-vous d\'un petit pas à droite.'
         },
         de: {
-          terse: 'Hindernis links.',
+          terse: 'Hindernis, 9 Uhr. Rechts ausweichen.',
           balanced: 'Hindernis links. Gehen Sie etwas rechts.',
-          verbose: 'Achtung, links befindet sich ein Hindernis. Machen Sie einen kleinen Schritt nach rechts.'
+          verbose: 'Achten Sie auf Ihre linke Seite — da steht etwas direkt neben Ihnen, machen Sie einfach einen kleinen Schritt nach rechts.'
         }
       }
     },
@@ -194,19 +194,19 @@
       label: { en: 'Obstacle Right', fr: 'Obstacle droite', de: 'Hindernis rechts' },
       text: {
         en: {
-          terse: 'Obstacle right.',
+          terse: 'Obstacle, 3 o\'clock. Step left.',
           balanced: 'Obstacle on your right. Step left.',
-          verbose: 'Watch out, there is an obstacle directly to your right. Take one small step to the left.'
+          verbose: 'Watch your right side — there is something in your path right next to you, so take a small step to the left.'
         },
         fr: {
-          terse: 'Obstacle à droite.',
+          terse: 'Obstacle, 3 heures. Décalez gauche.',
           balanced: 'Obstacle à droite. Décalez à gauche.',
-          verbose: 'Attention, il y a un obstacle sur votre droite. Faites un petit pas vers la gauche.'
+          verbose: 'Faites attention sur votre droite — quelque chose gêne juste à côté de vous, décalez-vous d\'un petit pas à gauche.'
         },
         de: {
-          terse: 'Hindernis rechts.',
+          terse: 'Hindernis, 3 Uhr. Links ausweichen.',
           balanced: 'Hindernis rechts. Gehen Sie etwas links.',
-          verbose: 'Achtung, rechts befindet sich ein Hindernis. Machen Sie einen kleinen Schritt nach links.'
+          verbose: 'Achten Sie auf Ihre rechte Seite — da steht etwas direkt neben Ihnen, machen Sie einen kleinen Schritt nach links.'
         }
       }
     },
@@ -218,19 +218,19 @@
       label: { en: 'Path Clear', fr: 'Voie libre', de: 'Weg frei' },
       text: {
         en: {
-          terse: 'Path clear.',
+          terse: 'Path clear. 12 o\'clock.',
           balanced: 'Path is clear straight ahead.',
-          verbose: 'The path in front of you is clear of obstacles; continue walking straight ahead.'
+          verbose: 'Everything in front of you looks completely clear, so you are good to keep walking straight ahead.'
         },
         fr: {
-          terse: 'Voie libre.',
+          terse: 'Voie libre. 12 heures.',
           balanced: 'La voie est libre droit devant.',
-          verbose: 'Le chemin devant vous est dégagé sans obstacle ; continuez tout droit.'
+          verbose: 'Tout est bien dégagé devant vous, vous pouvez continuer tout droit tranquillement.'
         },
         de: {
-          terse: 'Weg frei.',
+          terse: 'Weg frei. 12 Uhr.',
           balanced: 'Der Weg geradeaus ist frei.',
-          verbose: 'Der Weg vor Ihnen ist frei von Hindernissen; gehen Sie einfach geradeaus weiter.'
+          verbose: 'Vor Ihnen ist alles frei, Sie können also ganz entspannt geradeaus weitergehen.'
         }
       }
     },
@@ -242,19 +242,19 @@
       label: { en: 'Stop Immediately', fr: 'Stop immédiat', de: 'Sofort stoppen' },
       text: {
         en: {
-          terse: 'Stop.',
+          terse: 'Stop. Obstacle, 12 o\'clock.',
           balanced: 'Stop! Hazard directly ahead.',
-          verbose: 'Please stop moving right now; there is an obstacle directly in front of you.'
+          verbose: 'Hold on, stop right there for a second — there is something right in front of you.'
         },
         fr: {
-          terse: 'Stop.',
+          terse: 'Stop. Obstacle, 12 heures.',
           balanced: 'Stop ! Obstacle juste devant.',
-          verbose: 'Arrêtez-vous immédiatement ; un obstacle se trouve juste devant vous.'
+          verbose: 'Attendez, arrêtez-vous un instant — il y a quelque chose juste devant vous.'
         },
         de: {
-          terse: 'Stopp.',
+          terse: 'Stopp. Hindernis, 12 Uhr.',
           balanced: 'Stopp! Hindernis direkt voraus.',
-          verbose: 'Bitte bleiben Sie sofort stehen; direkt vor Ihnen befindet sich ein Hindernis.'
+          verbose: 'Moment, bleiben Sie kurz stehen — direkt vor Ihnen steht ein Hindernis.'
         }
       }
     },
@@ -266,19 +266,19 @@
       label: { en: 'At Table & Chair', fr: 'À table / chaise', de: 'Am Tisch / Stuhl' },
       text: {
         en: {
-          terse: 'At chair, table ahead.',
+          terse: 'Chair reached. Table ahead.',
           balanced: 'You reached the chair. Table is directly in front.',
-          verbose: 'You have arrived at the chair. You can sit down now; the table with the items is right in front of you.'
+          verbose: 'Perfect, you are right at the chair now. Go ahead and take a seat — the table with everything on it is right in front of you.'
         },
         fr: {
-          terse: 'À la chaise, table devant.',
+          terse: 'Chaise atteinte. Table devant.',
           balanced: 'Vous êtes à la chaise. La table est juste devant.',
-          verbose: 'Vous êtes arrivé devant la chaise. Vous pouvez vous asseoir ; la table est juste devant vous.'
+          verbose: 'Parfait, vous êtes arrivé à la chaise. Vous pouvez vous asseoir — la table avec tout le nécessaire est juste devant vous.'
         },
         de: {
-          terse: 'Am Stuhl, Tisch davor.',
+          terse: 'Stuhl erreicht. Tisch voraus.',
           balanced: 'Sie sind am Stuhl. Der Tisch ist direkt vor Ihnen.',
-          verbose: 'Sie haben den Stuhl erreicht. Sie können sich setzen; der Tisch liegt direkt vor Ihnen.'
+          verbose: 'Perfekt, Sie stehen direkt am Stuhl. Setzen Sie sich ruhig hin — der Tisch mit allen Sachen ist genau vor Ihnen.'
         }
       }
     },
@@ -294,17 +294,17 @@
         en: {
           terse: 'Plate 6, bread 12, jars 10 to 2.',
           balanced: 'Plate at six o\'clock, bread at twelve, jars arranged across the top.',
-          verbose: 'On the table: your plate is right in front at six o\'clock, sliced bread is at twelve o\'clock, and four jars are spread between ten and two o\'clock.'
+          verbose: 'Here is how the table is set up: your plate is right in front of you at six o\'clock, the sliced bread is ahead at twelve o\'clock, and the jars are lined up along the back between ten and two.'
         },
         fr: {
           terse: 'Assiette 6h, pain 12h, pots 10h à 2h.',
           balanced: 'Assiette à six heures, pain à douze heures, pots disposés en haut.',
-          verbose: 'Sur la table : votre assiette est à six heures, le pain tranché à douze heures, et les pots sont disposés entre dix heures et deux heures.'
+          verbose: 'Voici la disposition devant vous : votre assiette est tout près à six heures, le pain tranché est à douze heures, et les pots sont alignés derrière entre dix heures et deux heures.'
         },
         de: {
           terse: 'Teller 6, Brot 12, Gläser 10 bis 2.',
           balanced: 'Teller auf sechs Uhr, Brot auf zwölf Uhr, Gläser oben verteilt.',
-          verbose: 'Auf dem Tisch: Ihr Teller steht auf sechs Uhr, das Brot auf zwölf Uhr, und die Gläser stehen zwischen zehn und zwei Uhr.'
+          verbose: 'So sieht es auf dem Tisch aus: Ihr Teller steht direkt vor Ihnen auf sechs Uhr, das Brot liegt auf zwölf Uhr und die Gläser stehen hinten zwischen zehn und zwei Uhr.'
         }
       }
     },
@@ -316,19 +316,19 @@
       label: { en: 'Peanut Butter (2 o\'clock)', fr: 'Beurre cacahuète (2h)', de: 'Erdnussbutter (2 Uhr)' },
       text: {
         en: {
-          terse: 'Peanut butter, two o\'clock.',
+          terse: 'Peanut butter. 2 o\'clock.',
           balanced: 'Peanut butter at two o\'clock, behind the bread.',
-          verbose: 'The peanut butter jar is at two o\'clock, just behind the bread board on your right side.'
+          verbose: 'The peanut butter jar is over on your right at two o\'clock, sitting just behind the bread board.'
         },
         fr: {
-          terse: 'Beurre de cacahuète, deux heures.',
+          terse: 'Beurre de cacahuète. 2 heures.',
           balanced: 'Beurre de cacahuète à deux heures, derrière le pain.',
-          verbose: 'Le pot de beurre de cacahuète se trouve à deux heures, juste derrière la planche à pain sur votre droite.'
+          verbose: 'Le pot de beurre de cacahuète se trouve sur votre droite à deux heures, posé juste derrière la planche à pain.'
         },
         de: {
-          terse: 'Erdnussbutter, zwei Uhr.',
+          terse: 'Erdnussbutter. 2 Uhr.',
           balanced: 'Erdnussbutter auf zwei Uhr, hinter dem Brot.',
-          verbose: 'Das Glas mit Erdnussbutter steht auf zwei Uhr, direkt hinter dem Brotbrett rechts.'
+          verbose: 'Das Glas mit der Erdnussbutter steht rechts auf zwei Uhr, gleich hinter dem Holzbrett mit dem Brot.'
         }
       }
     },
@@ -340,19 +340,19 @@
       label: { en: 'Jelly Jar (10 o\'clock)', fr: 'Confiture (10h)', de: 'Marmelade (10 Uhr)' },
       text: {
         en: {
-          terse: 'Jelly, ten o\'clock.',
+          terse: 'Jelly. 10 o\'clock.',
           balanced: 'Strawberry jelly is at ten o\'clock, left of bread.',
-          verbose: 'The strawberry jelly jar is at ten o\'clock on your left side, next to the cutting board.'
+          verbose: 'You will find the strawberry jelly jar over on your left at ten o\'clock, right next to the bread.'
         },
         fr: {
-          terse: 'Confiture, dix heures.',
+          terse: 'Confiture. 10 heures.',
           balanced: 'Confiture à dix heures, à gauche du pain.',
-          verbose: 'Le pot de confiture est à dix heures sur votre gauche, juste à côté du pain.'
+          verbose: 'Vous trouverez le pot de confiture de fraises sur votre gauche à dix heures, juste à côté du pain.'
         },
         de: {
-          terse: 'Marmelade, zehn Uhr.',
+          terse: 'Marmelade. 10 Uhr.',
           balanced: 'Marmelade auf zehn Uhr, links vom Brot.',
-          verbose: 'Das Marmeladenglas steht auf zehn Uhr auf Ihrer linken Seite neben dem Brot.'
+          verbose: 'Die Erdbeermarmelade steht links drüben auf zehn Uhr, gleich neben dem Brotbrett.'
         }
       }
     },
@@ -364,19 +364,19 @@
       label: { en: 'Bread (12 o\'clock)', fr: 'Pain (12h)', de: 'Brot (12 Uhr)' },
       text: {
         en: {
-          terse: 'Bread, twelve o\'clock.',
+          terse: 'Bread. 12 o\'clock.',
           balanced: 'Sliced bread is at twelve o\'clock, above the plate.',
-          verbose: 'The loaf of sliced bread is directly ahead at twelve o\'clock on the wooden board above your plate.'
+          verbose: 'The sliced bread is straight ahead of you at twelve o\'clock on the wooden board, just above your plate.'
         },
         fr: {
-          terse: 'Pain, douze heures.',
+          terse: 'Pain. 12 heures.',
           balanced: 'Le pain tranché est à douze heures, devant l\'assiette.',
-          verbose: 'Le pain tranché est droit devant à douze heures sur la planche au-dessus de votre assiette.'
+          verbose: 'Le pain tranché est juste devant vous à douze heures sur la planche en bois, au-dessus de l\'assiette.'
         },
         de: {
-          terse: 'Brot, zwölf Uhr.',
+          terse: 'Brot. 12 Uhr.',
           balanced: 'Brot auf zwölf Uhr, über dem Teller.',
-          verbose: 'Das geschnittene Brot liegt direkt auf zwölf Uhr auf dem Holzbrett über Ihrem Teller.'
+          verbose: 'Das geschnittene Brot liegt direkt vor Ihnen auf zwölf Uhr auf dem Holzbrett, knapp über Ihrem Teller.'
         }
       }
     },
@@ -388,19 +388,19 @@
       label: { en: 'Warn: Chocolate Spread', fr: 'Attention : Chocolat', de: 'Warnung: Schokoaufstrich' },
       text: {
         en: {
-          terse: 'Not PB. Chocolate spread.',
+          terse: 'Alert. Chocolate spread, not peanut butter.',
           balanced: 'That jar is chocolate spread, not peanut butter.',
-          verbose: 'Careful, the jar you are touching at twelve o\'clock is chocolate spread, not peanut butter.'
+          verbose: 'Hold on a second — that jar you are touching is actually the chocolate spread, not the peanut butter. The peanut butter is over to your right at two o\'clock.'
         },
         fr: {
-          terse: 'Pas cacahuète. Pâte chocolat.',
+          terse: 'Alerte. Pâte chocolat, pas cacahuète.',
           balanced: 'Ce pot est de la pâte à tartiner chocolat.',
-          verbose: 'Attention, le pot que vous touchez à douze heures est de la pâte au chocolat, pas du beurre de cacahuète.'
+          verbose: 'Attendez une seconde — le pot que vous touchez est en fait la pâte au chocolat, pas le beurre de cacahuète. Le beurre de cacahuète est un peu plus à droite à deux heures.'
         },
         de: {
-          terse: 'Keine Erdnussbutter. Schoko.',
+          terse: 'Warnung. Schokoaufstrich, keine Erdnussbutter.',
           balanced: 'Das ist Schokoaufstrich, keine Erdnussbutter.',
-          verbose: 'Vorsicht, das Glas auf zwölf Uhr ist Schokoaufstrich und nicht die Erdnussbutter.'
+          verbose: 'Moment kurz — das Glas in Ihrer Hand ist Schokoaufstrich, nicht die Erdnussbutter. Die Erdnussbutter steht etwas weiter rechts auf zwei Uhr.'
         }
       }
     },
@@ -412,19 +412,19 @@
       label: { en: 'Warn: Almond / Mayo', fr: 'Attention : Amande / Mayo', de: 'Warnung: Mandel / Mayo' },
       text: {
         en: {
-          terse: 'Distractor jar. Try next.',
+          terse: 'Alert. Distractor jar.',
           balanced: 'That is almond butter or mayo, not a target jar.',
-          verbose: 'Wait, that is a distractor jar, almond butter or mayonnaise. Leave it and reach slightly to the side.'
+          verbose: 'Careful, that one is a look-alike jar — almond butter or mayonnaise — so you can leave it and reach for the next jar over.'
         },
         fr: {
-          terse: 'Mauvais pot. Essayez à côté.',
+          terse: 'Alerte. Pot distracteur.',
           balanced: 'C\'est du beurre d\'amande ou mayonnaise, pas le bon pot.',
-          verbose: 'Attention, c\'est un pot distracteur, purée d\'amande ou mayonnaise. Laissez-le et cherchez à côté.'
+          verbose: 'Attention, celui-ci est un faux ami — purée d\'amande ou mayonnaise — vous pouvez le laisser et prendre le pot voisin.'
         },
         de: {
-          terse: 'Falsches Glas. Daneben.',
+          terse: 'Warnung. Falsches Glas.',
           balanced: 'Das ist Mandelmus oder Mayonnaise, nicht das Zielglas.',
-          verbose: 'Vorsicht, das ist ein falsches Glas, Mandelmus oder Mayonnaise. Lassen Sie es stehen.'
+          verbose: 'Vorsicht, das ist ein Verwechslungsglas — Mandelmus oder Mayonnaise — lassen Sie es stehen und greifen Sie zum Glas daneben.'
         }
       }
     },
@@ -436,19 +436,19 @@
       label: { en: 'Confirm Correct Jar', fr: 'Confirmer bon pot', de: 'Richtiges Glas bestätigen' },
       text: {
         en: {
-          terse: 'Correct jar.',
+          terse: 'Target confirmed.',
           balanced: 'Yes, that is the correct jar.',
-          verbose: 'Confirmed: you are holding the correct ingredient jar.'
+          verbose: 'Yep, that is the right one! You have got the correct jar in your hand.'
         },
         fr: {
-          terse: 'Bon pot.',
+          terse: 'Cible confirmée.',
           balanced: 'Oui, c\'est le bon pot.',
-          verbose: 'Confirmé : vous tenez bien le bon pot d\'ingrédient.'
+          verbose: 'Oui, c\'est bien celui-là ! Vous tenez le bon pot dans la main.'
         },
         de: {
-          terse: 'Richtiges Glas.',
+          terse: 'Ziel bestätigt.',
           balanced: 'Ja, das ist das richtige Glas.',
-          verbose: 'Bestätigt: Sie halten das richtige Glas in der Hand.'
+          verbose: 'Ja genau, das ist es! Sie haben das richtige Glas in der Hand.'
         }
       }
     },
@@ -460,19 +460,19 @@
       label: { en: 'Slightly Closer / Right', fr: 'Un peu plus à droite', de: 'Etwas näher / rechts' },
       text: {
         en: {
-          terse: 'Five centimeters right.',
+          terse: 'Shift 5 cm right.',
           balanced: 'Move your hand five centimeters to the right.',
-          verbose: 'Your hand is very close; slide it about five centimeters to the right to touch the jar.'
+          verbose: 'You are super close now — just slide your hand a couple inches to the right and you will feel it.'
         },
         fr: {
-          terse: 'Cinq centimètres à droite.',
+          terse: 'Décaler 5 cm droite.',
           balanced: 'Déplacez votre main de cinq centimètres à droite.',
-          verbose: 'Votre main est très proche ; glissez-la d\'environ cinq centimètres vers la droite.'
+          verbose: 'Vous y êtes presque — glissez simplement la main de quelques centimètres vers la droite et vous allez le toucher.'
         },
         de: {
-          terse: 'Fünf Zentimeter rechts.',
+          terse: '5 cm rechts.',
           balanced: 'Bewegen Sie die Hand fünf Zentimeter nach rechts.',
-          verbose: 'Ihre Hand ist ganz nah; bewegen Sie sie etwa fünf Zentimeter nach rechts zum Glas.'
+          verbose: 'Sie sind ganz nah dran — schieben Sie die Hand nur ein kleines Stück nach rechts, dann spüren Sie das Glas.'
         }
       }
     },
@@ -486,19 +486,19 @@
       label: { en: 'Knife (6 o\'clock Plate)', fr: 'Couteau (6h assiette)', de: 'Messer (6 Uhr Teller)' },
       text: {
         en: {
-          terse: 'Knife, six o\'clock edge.',
+          terse: 'Knife. 6 o\'clock, plate rim.',
           balanced: 'Knife is at six o\'clock on the edge of the plate.',
-          verbose: 'The butter knife is resting at six o\'clock on the front edge of your plate, handle facing right.'
+          verbose: 'The butter knife is resting right at six o\'clock on the front edge of your plate, with the handle pointing comfortably to your right.'
         },
         fr: {
-          terse: 'Couteau, bord six heures.',
+          terse: 'Couteau. 6 heures, bord assiette.',
           balanced: 'Le couteau est à six heures au bord de l\'assiette.',
-          verbose: 'Le couteau se trouve à six heures sur le bord avant de l\'assiette, manche vers la droite.'
+          verbose: 'Le couteau à beurre est posé à six heures sur le bord avant de votre assiette, le manche orienté vers votre droite.'
         },
         de: {
-          terse: 'Messer, sechs Uhr Rand.',
+          terse: 'Messer. 6 Uhr, Tellerrand.',
           balanced: 'Das Messer liegt auf sechs Uhr am Tellerrand.',
-          verbose: 'Das Messer liegt auf sechs Uhr am vorderen Tellerrand, der Griff zeigt nach rechts.'
+          verbose: 'Das Buttermesser liegt auf sechs Uhr am vorderen Rand Ihres Tellers, der Griff zeigt griffbereit nach rechts.'
         }
       }
     },
@@ -510,19 +510,19 @@
       label: { en: 'Plate Position', fr: 'Position assiette', de: 'Tellerposition' },
       text: {
         en: {
-          terse: 'Plate directly in front.',
+          terse: 'Plate. 6 o\'clock center.',
           balanced: 'The plate is centered directly in front of you.',
-          verbose: 'Your plate is centered on the table directly in front of your hands at six o\'clock.'
+          verbose: 'Your plate is right in the middle in front of your hands at six o\'clock, ready whenever you are.'
         },
         fr: {
-          terse: 'Assiette juste devant.',
+          terse: 'Assiette. 6 heures centre.',
           balanced: 'L\'assiette est centrée droit devant vous.',
-          verbose: 'Votre assiette est posée au centre juste devant vos mains, à six heures.'
+          verbose: 'Votre assiette est posée bien au centre devant vos mains, à six heures.'
         },
         de: {
-          terse: 'Teller direkt vor Ihnen.',
+          terse: 'Teller. 6 Uhr Mitte.',
           balanced: 'Der Teller steht zentriert direkt vor Ihnen.',
-          verbose: 'Ihr Teller steht mittig direkt vor Ihren Händen auf sechs Uhr.'
+          verbose: 'Ihr Teller steht genau mittig vor Ihren Händen auf sechs Uhr.'
         }
       }
     },
@@ -534,19 +534,19 @@
       label: { en: 'PB Applied', fr: 'Cacahuète étalée', de: 'Erdnussbutter fertig' },
       text: {
         en: {
-          terse: 'Peanut butter applied.',
+          terse: 'PB: applied.',
           balanced: 'Peanut butter successfully applied to slice one.',
-          verbose: 'Great job, the peanut butter is evenly spread across the first slice of bread.'
+          verbose: 'Nice work, the peanut butter looks nicely spread across the first slice of bread.'
         },
         fr: {
-          terse: 'Beurre de cacahuète étalé.',
+          terse: 'Cacahuète : appliquée.',
           balanced: 'Beurre de cacahuète appliqué sur la première tranche.',
-          verbose: 'Très bien, le beurre de cacahuète est bien étalé sur la première tranche de pain.'
+          verbose: 'Bien joué, le beurre de cacahuète est bien étalé sur toute la première tranche de pain.'
         },
         de: {
-          terse: 'Erdnussbutter aufgetragen.',
+          terse: 'Erdnussbutter: aufgetragen.',
           balanced: 'Erdnussbutter erfolgreich auf Scheibe eins verteilt.',
-          verbose: 'Sehr gut, die Erdnussbutter ist gleichmäßig auf der ersten Brotscheibe verteilt.'
+          verbose: 'Sehr schön, die Erdnussbutter ist gleichmäßig auf der ersten Brotscheibe verteilt.'
         }
       }
     },
@@ -558,19 +558,19 @@
       label: { en: 'Jelly Applied', fr: 'Confiture étalée', de: 'Marmelade fertig' },
       text: {
         en: {
-          terse: 'Jelly applied.',
+          terse: 'Jelly: applied.',
           balanced: 'Jelly successfully applied to slice two.',
-          verbose: 'Nice, the strawberry jelly is spread on the second slice. Ready to assemble the sandwich.'
+          verbose: 'Awesome, the strawberry jelly is spread evenly on the second slice — you can put the sandwich together now.'
         },
         fr: {
-          terse: 'Confiture étalée.',
+          terse: 'Confiture : appliquée.',
           balanced: 'Confiture appliquée sur la deuxième tranche.',
-          verbose: 'Parfait, la confiture est étalée sur la deuxième tranche. Vous pouvez assembler le sandwich.'
+          verbose: 'Super, la confiture est bien étalée sur la deuxième tranche — vous pouvez maintenant assembler le sandwich.'
         },
         de: {
-          terse: 'Marmelade aufgetragen.',
+          terse: 'Marmelade: aufgetragen.',
           balanced: 'Marmelade erfolgreich auf Scheibe zwei verteilt.',
-          verbose: 'Sehr gut, die Marmelade ist auf der zweiten Scheibe. Sie können das Sandwich zusammensetzen.'
+          verbose: 'Prima, die Marmelade ist auf der zweiten Scheibe verteilt — Sie können die beiden Scheiben jetzt zusammensetzen.'
         }
       }
     },
@@ -582,19 +582,19 @@
       label: { en: 'Jar Open / Scoop', fr: 'Pot ouvert / Prendre', de: 'Glas offen / Nehmen' },
       text: {
         en: {
-          terse: 'Jar is open.',
+          terse: 'Jar open. Upright.',
           balanced: 'The jar is open and upright in front of you.',
-          verbose: 'The lid is off and the open jar is sitting upright in front of your hand; ready to dip the knife.'
+          verbose: 'The lid is off and the jar is sitting steady right in front of your hand, ready whenever you want to scoop.'
         },
         fr: {
-          terse: 'Pot ouvert.',
+          terse: 'Pot ouvert. Stable.',
           balanced: 'Le pot est ouvert et stable devant vous.',
-          verbose: 'Le couvercle est retiré et le pot ouvert est stable devant votre main.'
+          verbose: 'Le couvercle est bien enlevé et le pot ouvert reste stable devant votre main, prêt pour prendre avec le couteau.'
         },
         de: {
-          terse: 'Glas offen.',
+          terse: 'Glas offen. Stabil.',
           balanced: 'Das Glas ist offen und steht stabil vor Ihnen.',
-          verbose: 'Der Deckel ist ab und das offene Glas steht stabil vor Ihrer Hand.'
+          verbose: 'Der Deckel ist ab und das Glas steht sicher vor Ihrer Hand, bereit zum Eintauchen.'
         }
       }
     },
@@ -606,19 +606,19 @@
       label: { en: 'Watch Knife Blade', fr: 'Attention lame couteau', de: 'Achtung Messerklinge' },
       text: {
         en: {
-          terse: 'Knife blade facing right.',
+          terse: 'Caution. Blade right edge.',
           balanced: 'Mind the knife near the edge of the plate.',
-          verbose: 'Heads up, the knife is resting near the right edge of the plate with the blade facing away.'
+          verbose: 'Just a quick reminder, the butter knife is resting near the right side of the plate with the blade facing away from you.'
         },
         fr: {
-          terse: 'Lame couteau à droite.',
+          terse: 'Attention. Lame bord droit.',
           balanced: 'Attention au couteau près du bord droit.',
-          verbose: 'Attention, le couteau repose près du bord droit de l\'assiette, lame orientée vers l\'extérieur.'
+          verbose: 'Petit rappel, le couteau repose près du bord droit de l\'assiette avec la lame tournée vers l\'extérieur.'
         },
         de: {
-          terse: 'Messerklinge rechts.',
+          terse: 'Vorsicht. Klinge rechter Rand.',
           balanced: 'Achten Sie auf das Messer am rechten Tellerrand.',
-          verbose: 'Hinweis: Das Messer liegt am rechten Tellerrand, die Klinge zeigt nach außen.'
+          verbose: 'Kurzer Hinweis: Das Messer liegt am rechten Rand Ihres Tellers, die Klinge zeigt nach außen.'
         }
       }
     },
@@ -630,19 +630,19 @@
       label: { en: 'Sandwich Complete!', fr: 'Sandwich terminé !', de: 'Sandwich fertig!' },
       text: {
         en: {
-          terse: 'Sandwich complete on plate.',
+          terse: 'Task complete. Sandwich on plate.',
           balanced: 'PB and J sandwich assembled cleanly on your plate.',
-          verbose: 'Task complete! Both slices are aligned and your peanut butter and jelly sandwich is ready on the plate.'
+          verbose: 'All done! Both slices are lined up neatly and your peanut butter and jelly sandwich is ready on the plate.'
         },
         fr: {
-          terse: 'Sandwich prêt dans l\'assiette.',
+          terse: 'Tâche terminée. Sandwich sur assiette.',
           balanced: 'Sandwich PB&J assemblé proprement dans votre assiette.',
-          verbose: 'Tâche terminée ! Les deux tranches sont bien alignées et votre sandwich est prêt dans l\'assiette.'
+          verbose: 'Et voilà, c\'est terminé ! Les deux tranches sont bien alignées et votre sandwich vous attend dans l\'assiette.'
         },
         de: {
-          terse: 'Sandwich fertig auf Teller.',
+          terse: 'Aufgabe beendet. Sandwich auf Teller.',
           balanced: 'PB&J-Sandwich sauber auf Ihrem Teller fertiggestellt.',
-          verbose: 'Aufgabe abgeschlossen! Beide Scheiben liegen aufeinander und Ihr Sandwich ist fertig auf dem Teller.'
+          verbose: 'Geschafft! Beide Scheiben liegen sauber aufeinander und Ihr fertiges Sandwich liegt direkt vor Ihnen auf dem Teller.'
         }
       }
     },
@@ -656,19 +656,19 @@
       label: { en: 'Listening / Ready', fr: 'À l\'écoute', de: 'Ich höre zu' },
       text: {
         en: {
-          terse: 'Yes?',
+          terse: 'Ready.',
           balanced: 'Listening. What do you need?',
-          verbose: 'I am listening. How can I help you with what is in front of you?'
+          verbose: 'I am here and listening — what would you like me to check for you?'
         },
         fr: {
-          terse: 'Oui ?',
+          terse: 'Prêt.',
           balanced: 'Je vous écoute.',
-          verbose: 'Je suis à votre écoute. Comment puis-je vous aider ?'
+          verbose: 'Je suis là et je vous écoute — qu\'est-ce que vous aimeriez vérifier ?'
         },
         de: {
-          terse: 'Ja?',
+          terse: 'Bereit.',
           balanced: 'Ich höre zu. Wie kann ich helfen?',
-          verbose: 'Ich höre zu. Wobei kann ich Ihnen gerade helfen?'
+          verbose: 'Ich bin da und höre zu — was soll ich mir für Sie anschauen?'
         }
       }
     },
@@ -680,19 +680,19 @@
       label: { en: 'Scanning — Hold Still', fr: 'Analyse en cours', de: 'Scanne — bitte halten' },
       text: {
         en: {
-          terse: 'Scanning.',
+          terse: 'Scanning. Hold.',
           balanced: 'Scanning scene, hold your head steady.',
-          verbose: 'Scanning the objects in front of you; please hold your head steady for one moment.'
+          verbose: 'Give me just a second to take a look at what is in front of you — try to keep your head steady.'
         },
         fr: {
-          terse: 'Analyse.',
+          terse: 'Analyse. Fixe.',
           balanced: 'Analyse en cours, restez immobile.',
-          verbose: 'Analyse de la scène devant vous ; gardez la tête immobile un instant.'
+          verbose: 'Laissez-moi une petite seconde pour regarder ce qu\'il y a devant vous — gardez la tête stable.'
         },
         de: {
-          terse: 'Scanne.',
+          terse: 'Scanne. Halten.',
           balanced: 'Szene wird gescannt, Kopf ruhig halten.',
-          verbose: 'Ich scanne den Bereich vor Ihnen; bitte halten Sie den Kopf kurz ruhig.'
+          verbose: 'Geben Sie mir kurz eine Sekunde zum Schauen — halten Sie den Kopf einfach kurz ruhig.'
         }
       }
     },
@@ -704,19 +704,19 @@
       label: { en: 'Tilt Head Slightly Down', fr: 'Baisser un peu la tête', de: 'Kopf leicht senken' },
       text: {
         en: {
-          terse: 'Look slightly lower.',
+          terse: 'Pitch head down 10 degrees.',
           balanced: 'Tilt your head slightly downward toward the table.',
-          verbose: 'I cannot see the item clearly yet; please tilt your head slightly downward toward the tabletop.'
+          verbose: 'I cannot quite see the tabletop from this angle yet — could you tilt your chin down just a little bit?'
         },
         fr: {
-          terse: 'Regardez plus bas.',
+          terse: 'Incliner tête bas 10 degrés.',
           balanced: 'Inclinez légèrement la tête vers la table.',
-          verbose: 'Je ne vois pas encore bien l\'objet ; inclinez légèrement la tête vers le bas.'
+          verbose: 'Je ne vois pas encore bien la table sous cet angle — pouvez-vous baisser un tout petit peu le menton ?'
         },
         de: {
-          terse: 'Etwas tiefer schauen.',
+          terse: 'Kopf 10 Grad senken.',
           balanced: 'Neigen Sie den Kopf leicht nach unten.',
-          verbose: 'Ich sehe das Objekt noch nicht genau; neigen Sie den Kopf bitte leicht Richtung Tisch.'
+          verbose: 'Aus diesem Winkel sehe ich die Tischfläche noch nicht richtig — neigen Sie das Kinn einfach ein kleines Stück nach unten.'
         }
       }
     },
@@ -728,19 +728,19 @@
       label: { en: 'Turn Head Slightly Left', fr: 'Tourner tête à gauche', de: 'Kopf leicht links' },
       text: {
         en: {
-          terse: 'Turn slightly left.',
+          terse: 'Yaw head left 10 degrees.',
           balanced: 'Turn your head slightly to the left.',
-          verbose: 'The object is near the left edge of the camera view; turn your head slightly to the left.'
+          verbose: 'It is just off to the left edge of my view — turn your head slightly left so I can center on it.'
         },
         fr: {
-          terse: 'Tournez un peu à gauche.',
+          terse: 'Tourner tête gauche 10 degrés.',
           balanced: 'Tournez légèrement la tête vers la gauche.',
-          verbose: 'L\'objet est au bord gauche ; tournez légèrement la tête vers la gauche.'
+          verbose: 'L\'objet est tout au bord gauche — tournez un peu la tête vers la gauche pour que je puisse bien le centrer.'
         },
         de: {
-          terse: 'Leicht nach links.',
+          terse: 'Kopf 10 Grad links.',
           balanced: 'Drehen Sie den Kopf leicht nach links.',
-          verbose: 'Das Objekt ist am linken Rand; drehen Sie den Kopf bitte leicht nach links.'
+          verbose: 'Das ist gerade am linken Rand meines Blickfelds — drehen Sie den Kopf einfach ein bisschen nach links.'
         }
       }
     },
@@ -752,19 +752,19 @@
       label: { en: 'Turn Head Slightly Right', fr: 'Tourner tête à droite', de: 'Kopf leicht rechts' },
       text: {
         en: {
-          terse: 'Turn slightly right.',
+          terse: 'Yaw head right 10 degrees.',
           balanced: 'Turn your head slightly to the right.',
-          verbose: 'The object is near the right edge of the camera view; turn your head slightly to the right.'
+          verbose: 'It is just off to the right edge of my view — turn your head slightly right so I can see it clearly.'
         },
         fr: {
-          terse: 'Tournez un peu à droite.',
+          terse: 'Tourner tête droite 10 degrés.',
           balanced: 'Tournez légèrement la tête vers la droite.',
-          verbose: 'L\'objet est au bord droit ; tournez légèrement la tête vers la droite.'
+          verbose: 'L\'objet est tout au bord droit — tournez un peu la tête vers la droite pour que je le voie bien.'
         },
         de: {
-          terse: 'Leicht nach rechts.',
+          terse: 'Kopf 10 Grad rechts.',
           balanced: 'Drehen Sie den Kopf leicht nach rechts.',
-          verbose: 'Das Objekt ist am rechten Rand; drehen Sie den Kopf bitte leicht nach rechts.'
+          verbose: 'Das liegt gerade am rechten Rand meines Blickfelds — drehen Sie den Kopf einfach ein bisschen nach rechts.'
         }
       }
     },
@@ -776,19 +776,19 @@
       label: { en: 'Not Visible / Try Again', fr: 'Non visible / Réessayer', de: 'Nicht sichtbar / Neu' },
       text: {
         en: {
-          terse: 'Not visible. Scan slowly.',
+          terse: 'Not in frame. Scan slowly.',
           balanced: 'Not in frame yet. Scan slowly across the table.',
-          verbose: 'I cannot see that object in the camera frame yet. Please scan slowly across the table.'
+          verbose: 'I do not see that in view just yet — try slowly sweeping your head across the table so I can spot it.'
         },
         fr: {
-          terse: 'Non visible. Balayez.',
+          terse: 'Hors champ. Balayer lentement.',
           balanced: 'Pas encore visible. Balayez lentement la table.',
-          verbose: 'Je ne vois pas encore cet objet. Balayez lentement la table avec la tête.'
+          verbose: 'Je ne le vois pas encore dans le champ — balayez tout doucement la table du regard pour que je puisse le repérer.'
         },
         de: {
-          terse: 'Nicht sichtbar. Scannen.',
+          terse: 'Nicht im Bild. Langsam scannen.',
           balanced: 'Noch nicht im Bild. Langsam über den Tisch scannen.',
-          verbose: 'Ich sehe dieses Objekt noch nicht. Bewegen Sie den Kopf langsam über den Tisch.'
+          verbose: 'Ich habe es noch nicht im Blick — schauen Sie einfach langsam einmal über den Tisch, dann finde ich es gleich.'
         }
       }
     }

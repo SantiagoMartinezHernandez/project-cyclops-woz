@@ -89,18 +89,18 @@
               </select>
             </div>
             <div class="field">
-              <label for="selCondition">Experimental Condition</label>
+              <label for="selCondition">Modality / Experimental Condition</label>
               <select id="selCondition">
-                <option value="AI Active">AI Active (Cyclops Glasses)</option>
+                <option value="AI Active">Multimodal (Audio + Haptics)</option>
+                <option value="Audio Only">Audio Only (No Haptics)</option>
                 <option value="Baseline">Baseline (Unassisted / Cane Only)</option>
               </select>
             </div>
             <div class="field">
               <label for="selVerbosityCondition">Default Verbosity (Mission 3)</label>
               <select id="selVerbosityCondition">
-                <option value="terse">Terse (Ultra-Short)</option>
-                <option value="balanced">Balanced (Clock + Anchor)</option>
-                <option value="verbose">Verbose (Rich Detail)</option>
+                <option value="terse">Short &amp; Technical</option>
+                <option value="verbose">Verbose &amp; Human</option>
               </select>
             </div>
             <div class="field">
@@ -310,9 +310,8 @@
               </div>
               <div class="verbosity-switch" title="Mission 3: Select AI response verbosity">
                 <span class="v-label">Verbosity:</span>
-                <button class="v-btn" data-verbosity="terse">Terse</button>
-                <button class="v-btn active" data-verbosity="balanced">Balanced</button>
-                <button class="v-btn" data-verbosity="verbose">Verbose</button>
+                <button class="v-btn active" data-verbosity="terse">Short &amp; Technical</button>
+                <button class="v-btn" data-verbosity="verbose">Verbose &amp; Human</button>
               </div>
             </div>
 
@@ -403,6 +402,13 @@
               <button id="btnHapTripleWarn" class="btn btn-warn">Both 3x Stop</button>
               <button id="btnHapSweepLR" class="btn btn-secondary">Sweep L &rarr; R</button>
               <button id="btnHapSweepRL" class="btn btn-secondary">Sweep R &rarr; L</button>
+            </div>
+
+            <div class="tap-haptic-row mt-10">
+              <label class="checkbox-inline tap-haptic-toggle">
+                <input id="chkTapHaptic" type="checkbox" checked />
+                <span>Haptic feedback tick on capacitive temple tap</span>
+              </label>
             </div>
 
             <details class="custom-haptic-box">
@@ -567,9 +573,8 @@
             <div class="field">
               <label>Preferred Response Verbosity</label>
               <div class="btn-group">
-                <button class="btn btn-sm btn-choice" data-field="debrief.m3PreferredVerbosity" data-val="terse">Terse</button>
-                <button class="btn btn-sm btn-choice" data-field="debrief.m3PreferredVerbosity" data-val="balanced">Balanced</button>
-                <button class="btn btn-sm btn-choice" data-field="debrief.m3PreferredVerbosity" data-val="verbose">Verbose</button>
+                <button class="btn btn-sm btn-choice" data-field="debrief.m3PreferredVerbosity" data-val="terse">Short &amp; Technical</button>
+                <button class="btn btn-sm btn-choice" data-field="debrief.m3PreferredVerbosity" data-val="verbose">Verbose &amp; Human</button>
               </div>
             </div>
             <div class="field">

@@ -15,7 +15,7 @@ BLE Protocol (matches js/ble.js identically):
   - Service     : 19b10000-e8f2-537e-4f6c-d104768a1214
   - CMD Char    : 19b10001-e8f2-537e-4f6c-d104768a1214 (WRITE | WRITE_NO_RESPONSE)
   - STATUS Char : 19b10002-e8f2-537e-4f6c-d104768a1214 (READ | NOTIFY)
-
+    
   CMD Packet (5 bytes):
     [0] cmd_type        : 0x00 = STOP, 0x01 = Timed Pattern Pulse, 0x02 = Continuous (5s watchdog)
     [1] left_intensity  : 0..255 PWM
@@ -41,6 +41,8 @@ LEFT_MOTOR_PIN = 6
 RIGHT_MOTOR_PIN = 7
 STATUS_LED_PIN = 10
 TAP_SENSOR_PIN = 3
+TAP_ACTIVE_HIGH = True      # True = Capacitive touch sensor (TTP223 active HIGH); False = Mechanical switch to GND
+TAP_COOLDOWN_MS = 220       # Cooldown between consecutive tap detections
 BATTERY_ADC_PIN = 0
 
 ENABLE_BATTERY_ADC = False  # Set True if a 1:1 100k/100k divider is wired from BAT+ to GPIO 0
@@ -94,7 +96,8 @@ def _pwm_u16(val_255):
 class CyclopsHapticsController:
     def __init__(self):
         self.led = machine.Pin(STATUS_LED_PIN, machine.Pin.OUT, value=0)
-        self.tap_pin = machine.Pin(TAP_SENSOR_PIN, machine.Pin.IN, machine.Pin.PULL_UP)
+        tap_pull = machine.Pin.PULL_DOWN if TAP_ACTIVE_HIGH else machine.Pin.PULL_UP
+        self.tap_pin = machine.Pin(TAP_SENSOR_PIN, machine.Pin.IN, tap_pull)
 
         self.pwm_left = machine.PWM(machine.Pin(LEFT_MOTOR_PIN), freq=PWM_FREQ_HZ, duty_u16=0)
         self.pwm_right = machine.PWM(machine.Pin(RIGHT_MOTOR_PIN), freq=PWM_FREQ_HZ, duty_u16=0)
@@ -118,8 +121,13 @@ class CyclopsHapticsController:
 
         # Tap & telemetry state
         self.tap_counter = 0
-        self.last_tap_val = 1
+        self.last_tap_val = 0 if TAP_ACTIVE_HIGH else 1
         self.last_tap_ms = 0
+        self.last_tap_trigger_ms = 0
+        self.tap_haptic_enabled = False
+        self.tap_haptic_intensity = 155
+        self.tap_haptic_duration_ms = 80
+        self.tap_haptic_side = 0  # 0=Right, 1=Left, 2=Both
         self.last_notify_ms = 0
         self.last_led_ms = 0
         self.led_state = 0
@@ -355,17 +363,35 @@ class CyclopsHapticsController:
                     self.pattern_id = pat
                     self.start_ms = now_ms
                     self._evaluate_pattern(now_ms)
+                elif cmd == 0x03:
+                    self.tap_haptic_enabled = (left != 0)
+                    if right > 0:
+                        self.tap_haptic_intensity = right
+                    if dur_units > 0:
+                        self.tap_haptic_duration_ms = dur_units * 10
+                    self.tap_haptic_side = pat
                 self._notify_status(now_ms)
 
             self._evaluate_pattern(now_ms)
 
-            # Optional physical temple tap switch (active LOW on GPIO 3)
+            # Capacitive temple tap sensor on GPIO 3
             tap_val = self.tap_pin.value()
-            if tap_val != self.last_tap_val and time.ticks_diff(now_ms, self.last_tap_ms) > 60:
+            if tap_val != self.last_tap_val and time.ticks_diff(now_ms, self.last_tap_ms) > 40:
                 self.last_tap_ms = now_ms
                 self.last_tap_val = tap_val
-                if tap_val == 0:
+                pressed = (tap_val == 1) if TAP_ACTIVE_HIGH else (tap_val == 0)
+                if pressed and time.ticks_diff(now_ms, self.last_tap_trigger_ms) >= TAP_COOLDOWN_MS:
+                    self.last_tap_trigger_ms = now_ms
                     self.tap_counter = (self.tap_counter + 1) & 0xFF
+                    if self.tap_haptic_enabled and not self.active:
+                        self.active = True
+                        self.cmd_type = 0x01
+                        self.target_left = self.tap_haptic_intensity if self.tap_haptic_side in (1, 2) else 0
+                        self.target_right = self.tap_haptic_intensity if self.tap_haptic_side in (0, 2) else 0
+                        self.duration_ms = self.tap_haptic_duration_ms
+                        self.pattern_id = 0
+                        self.start_ms = now_ms
+                        self._evaluate_pattern(now_ms)
                     self._notify_status(now_ms)
 
             # Periodic telemetry (every 1000 ms)
