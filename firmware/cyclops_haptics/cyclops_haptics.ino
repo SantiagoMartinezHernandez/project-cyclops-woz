@@ -31,6 +31,9 @@
  */
 
 #include <Arduino.h>
+// Include RTOS.h before BLEDevice.h so Arduino Cloud / IDE selects Espressif's built-in
+// ESP32 BLE library instead of the legacy standalone ESP32_BLE_Arduino_1.0.1 library.
+#include <RTOS.h>
 #include <BLEDevice.h>
 #include <BLEServer.h>
 #include <BLEUtils.h>
@@ -258,13 +261,14 @@ class ServerCallbacks : public BLEServerCallbacks {
 
 class CmdCallbacks : public BLECharacteristicCallbacks {
   void onWrite(BLECharacteristic* pCharacteristic) override {
-    String val = pCharacteristic->getValue();
-    if (val.length() >= 1) {
-      pendingCmd[0] = (uint8_t)val[0];
-      pendingCmd[1] = val.length() >= 2 ? (uint8_t)val[1] : 0;
-      pendingCmd[2] = val.length() >= 3 ? (uint8_t)val[2] : 0;
-      pendingCmd[3] = val.length() >= 4 ? (uint8_t)val[3] : 25;
-      pendingCmd[4] = val.length() >= 5 ? (uint8_t)val[4] : 0;
+    uint8_t* data = pCharacteristic->getData();
+    size_t len = pCharacteristic->getLength();
+    if (data != nullptr && len >= 1) {
+      pendingCmd[0] = data[0];
+      pendingCmd[1] = len >= 2 ? data[1] : 0;
+      pendingCmd[2] = len >= 3 ? data[2] : 0;
+      pendingCmd[3] = len >= 4 ? data[3] : 25;
+      pendingCmd[4] = len >= 5 ? data[4] : 0;
       newCmdPending = true;
     }
   }
